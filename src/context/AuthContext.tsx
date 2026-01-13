@@ -9,7 +9,7 @@ interface AuditLog {
     ip: string;
     device: string;
     selectedClinic?: string;
-    role?: string;
+    roles?: string[];
     reason?: string;
 }
 
@@ -206,7 +206,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 success: true,
                 ip,
                 device,
-                role: foundUser.role,
+                roles: foundUser.roles,
                 selectedClinic: foundUser.clinics.length === 1 ? getClinicsByIds(foundUser.clinics)[0]?.name : 'Pending selection'
             });
 
@@ -273,7 +273,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
                 success: true,
                 ip: getClientIP(),
                 device: getDeviceInfo(),
-                role: user.role,
+                roles: user.roles,
                 selectedClinic: clinic.name
             });
         }

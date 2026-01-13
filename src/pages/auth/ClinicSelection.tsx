@@ -26,10 +26,13 @@ const ClinicSelection = () => {
         const paths: Record<string, string> = {
             super_admin: '/super-admin',
             clinic_admin: '/clinic-admin',
+            admission: '/reception',
             reception: '/reception',
-            doctor: '/doctor'
+            doctor: '/doctor',
+            patient: '/patient'
         };
-        navigate(paths[user.role] || '/');
+        const primaryRole = user.roles ? user.roles[0] : (user.role || 'patient');
+        navigate(paths[primaryRole] || '/');
     };
 
     return (
@@ -79,7 +82,7 @@ const ClinicSelection = () => {
                                             </span>
                                             <span className="clinic-role">
                                                 <FiBriefcase size={14} />
-                                                {getRoleDisplayName(user.role)}
+                                                {getRoleDisplayName(user.roles ? user.roles[0] : user.role)}
                                             </span>
                                         </div>
                                     </div>

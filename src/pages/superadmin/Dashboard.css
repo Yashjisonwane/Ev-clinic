@@ -5,15 +5,19 @@
 }
 
 .dashboard-welcome h2 {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 800;
-    color: var(--primary-color);
-    margin-bottom: 0.25rem;
+    color: #1E1B4B;
+    /* Navy */
+    margin-bottom: 0.5rem;
 }
 
 .dashboard-welcome p {
-    color: var(--text-secondary);
+    font-size: 1rem;
+    color: #64748B;
+    font-weight: 500;
 }
+
 
 /* Handled by global index.css stats-grid */
 

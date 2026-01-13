@@ -9,20 +9,24 @@
    CSS CUSTOM PROPERTIES (DESIGN TOKENS)
    =================================== */
 :root {
-  /* Brand Colors */
-  --primary-color: #23286B;
-  --secondary-color: #3F46B8;
-  --accent-bg: #F8FAFF;
+  /* Brand Colors - Exact Match Photo 2 */
+  --primary-color: #1E1B4B;
+  /* Navy from Photo 2 */
+  --secondary-color: #2D3BAE;
+  /* Indigo from Photo 2 */
+  --accent-bg: #F8FAFC;
+  /* Light gray-blue background */
   --text-primary: #0F172A;
-  --text-secondary: #475569;
+  --text-secondary: #64748B;
 
   /* Gradients */
-  --primary-gradient: linear-gradient(135deg, #23286B 0%, #3F46B8 100%);
+  --primary-gradient: linear-gradient(135deg, #1E1B4B 0%, #2D3BAE 100%);
 
   /* Neutral Colors */
   --white: #FFFFFF;
-  --light-gray: #F1F5F9;
+  --light-gray: #F8FAFC;
   --border-color: #E2E8F0;
+
 
   /* Typography */
   --font-heading: 'Outfit', sans-serif;
@@ -546,12 +550,15 @@ p {
    SEARCH & FILTER CONTROLS (GLOBAL)
    =================================== */
 .table-controls {
-  padding: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  /* Much tighter white card */
+  margin-bottom: 1rem;
   display: flex;
-  gap: 1.25rem;
+  gap: 1rem;
   align-items: center;
   flex-wrap: wrap;
 }
+
 
 .search-box,
 .filter-box {
@@ -578,15 +585,16 @@ p {
 .search-box input,
 .filter-box select {
   width: 100%;
-  padding: 0.875rem 1rem 0.875rem 3.25rem;
-  border: 1.5px solid #e2e8f0;
-  border-radius: var(--radius-sm);
+  padding: 0.4rem 1rem 0.4rem 2.75rem;
+  /* Super slim input */
+  background: #F1F5F9;
+  border: 1.5px solid #F1F5F9;
+  border-radius: 6px;
+  /* Slightly sharper */
   font-family: var(--font-body);
-  font-size: 0.9375rem;
-  background-color: var(--white);
-  color: #1e293b;
-  transition: all var(--transition-fast);
-  cursor: text;
+  font-size: 0.875rem;
+  color: #1E293B;
+  transition: all 0.2s ease;
 }
 
 .filter-box select {
@@ -606,14 +614,65 @@ p {
   box-shadow: 0 0 0 3px rgba(35, 40, 107, 0.08);
 }
 
-@media (max-width: 768px) {
-  .table-controls {
-    flex-direction: column;
-    align-items: stretch;
-  }
+/* ===================================
+   PAGE HEADERS (GLOBAL - FORCED LEFT-RIGHT LAYOUT)
+   =================================== */
+.page-header {
+  margin-bottom: 1rem !important;
+  /* Tighter gap */
+  display: flex !important;
+  flex-direction: row !important;
+  /* Ensure horizontal */
+  justify-content: space-between !important;
+  /* Pushes content to edges */
+  align-items: center !important;
+  width: 100% !important;
+  text-align: left !important;
+}
 
-  .search-box,
-  .filter-box {
-    max-width: 100%;
+.page-header>*:first-child {
+  flex: 1 !important;
+  text-align: left !important;
+}
+
+
+.page-header h1,
+.page-header h2 {
+  font-size: 1.65rem !important;
+  /* Slightly smaller to fit better */
+  font-weight: 800 !important;
+  color: #1E1B4B !important;
+  margin: 0 !important;
+}
+
+.page-header p {
+  font-size: 0.9375rem !important;
+  /* Smaller text */
+  color: #64748B !important;
+  font-weight: 500 !important;
+  margin-top: 0.25rem !important;
+}
+
+/* Ensure buttons in headers stay on the right */
+.page-header .btn-primary,
+.page-header .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: #2D3BAE;
+  color: #ffffff;
+  border-radius: 8px;
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    gap: 1.25rem;
   }
 }

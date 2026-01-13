@@ -9,18 +9,24 @@
 .dashboard-main {
     flex: 1;
     margin-left: 240px;
-    /* Match Sidebar width */
+    height: 100vh;
+    /* Fixed height for dashboard */
     display: flex;
     flex-direction: column;
     width: calc(100% - 240px);
     transition: margin-left 0.3s ease;
+    overflow: hidden;
+    /* Prevent main container scroll */
 }
 
 .dashboard-content {
-    padding: 1.25rem 1.5rem;
-    /* Tightened padding to remove excessive gaps */
+    padding: 1.5rem;
     flex: 1;
+    overflow-y: auto;
+    /* Enable scrolling only here */
+    background: #F8FAFC;
 }
+
 
 .animate-fade-in {
     animation: fadeIn 0.4s ease-out;
@@ -72,4 +78,15 @@
     .dashboard-content {
         padding: 1.5rem;
     }
+}
+
+/* Patient Layout Refinements */
+.patient-layout .dashboard-main {
+    background: #FFFFFF;
+    /* Keep the clean white background */
+}
+
+.patient-layout .dashboard-content {
+    /* Balance padding for the centered form */
+    padding: 1rem 1.5rem;
 }

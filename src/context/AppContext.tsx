@@ -41,7 +41,7 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
 
     const [staff, setStaff] = useState<any[]>(() => {
         const saved = localStorage.getItem('ev_staff');
-        return saved ? JSON.parse(saved) : dummyUsers.filter(u => u.role !== 'super_admin').map((u: any) => ({
+        return saved ? JSON.parse(saved) : dummyUsers.filter(u => !u.roles.includes('super_admin')).map((u: any) => ({
             ...u,
             status: u.status || 'active',
             joined: u.joined || '2023-01-01'
@@ -135,10 +135,11 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
             id: Date.now(),
             status: 'active',
             clinicId: clinicId || member.clinicId,
+            roles: member.roles || [member.role],
             createdDate: new Date().toISOString()
         };
         setStaff(prev => [...prev, newMember]);
-        logAction('Admin Created', 'Super Admin', { adminName: member.name, clinicId, role: member.role });
+        logAction('Staff Member Created', 'Super Admin', { adminName: member.name, clinicId, roles: newMember.roles });
         return newMember;
     };
 

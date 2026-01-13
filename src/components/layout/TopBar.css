@@ -1,5 +1,6 @@
 .topbar {
-    height: 70px;
+    height: 60px;
+    /* Slimmer TopBar */
     background: var(--white);
     border-bottom: 1px solid var(--border-color);
     display: flex;
@@ -156,8 +157,8 @@
 .global-search {
     position: relative;
     width: 100%;
-    max-width: 600px;
-    /* Increased width */
+    max-width: 420px;
+    /* Even cleaner search bar */
 }
 
 .search-icon {
@@ -165,28 +166,32 @@
     left: 1rem;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--text-secondary);
-    font-size: 1.125rem;
+    color: #64748B;
+    font-size: 1.1rem;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .global-search input {
     width: 100%;
-    padding: 0.75rem 1rem 0.75rem 3rem;
-    background: #f1f5f9;
-    /* Light grey background like photo */
-    border: 1px solid #eef2f6;
-    border-radius: 10px;
+    padding: 0.35rem 1rem 0.35rem 2.75rem;
+    /* Bare minimum vertical padding */
+    background: #F1F5F9;
+    border: 1.5px solid #F1F5F9;
+    border-radius: 6px;
     font-family: var(--font-body);
-    font-size: 0.9375rem;
-    transition: all var(--transition-fast);
+    font-size: 0.875rem;
+    color: #1E293B;
+    transition: all 0.25s ease;
 }
 
 .global-search input:focus {
+    background: #FFFFFF;
+    border-color: #2D3BAE;
     outline: none;
-    background: var(--white);
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(63, 70, 184, 0.1);
+    box-shadow: 0 4px 12px rgba(45, 59, 174, 0.08);
 }
+
 
 .global-search input::placeholder {
     color: var(--text-secondary);
@@ -399,4 +404,109 @@
         width: 36px;
         height: 36px;
     }
+}
+
+/* Patient Portal View Styles */
+.brand-display {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-display .clinic-icon {
+    display: none;
+    /* Hide icon if using logo text */
+}
+
+.brand-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+
+.brand-tagline {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.user-role-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #64748B;
+    margin-right: 0.25rem;
+}
+
+.ev-platform-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    font-weight: 700;
+    color: #1E1B4B;
+    font-size: 0.9375rem;
+    cursor: pointer;
+}
+
+.ev-platform-pill svg {
+    color: var(--primary-color);
+}
+
+.ev-platform-pill .chevron {
+    color: #64748B;
+    margin-left: 0.25rem;
+    font-size: 0.85rem;
+}
+
+
+/* Updated Patient Mode Styles */
+.patient-nav {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.ev-platform-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 1rem;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    font-weight: 700;
+    color: #1E1B4B;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.ev-platform-pill svg {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.patient-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #64748B;
+    margin-right: 0.5rem;
+}
+
+.patient-nav .global-search input {
+    background: #F1F5F9;
+    border-color: transparent;
+    border-radius: 12px;
+    max-width: 500px;
+}
+
+.patient-nav .user-avatar {
+    background: #1E1B4B;
+    border: 2px solid #E2E8F0;
 }

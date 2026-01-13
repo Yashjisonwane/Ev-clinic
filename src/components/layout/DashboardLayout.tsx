@@ -17,8 +17,10 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
         setIsSidebarOpen(!isSidebarOpen);
     };
 
+    const isPatientPath = location.pathname.includes('/patient') || location.pathname.startsWith('/book');
+
     return (
-        <div className="dashboard-layout">
+        <div className={`dashboard-layout ${isPatientPath ? 'patient-layout' : ''}`}>
             <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
             <div className="dashboard-main">
                 <TopBar onToggleSidebar={toggleSidebar} />

@@ -1,8 +1,5 @@
-.modules-page {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
+/* Page Header handled by global index.css */
+
 
 .modules-controls {
     padding: 1.5rem;

@@ -14,9 +14,11 @@ const SuperAdminHome = () => {
 
     return (
         <div className="dashboard-home">
-            <div className="dashboard-welcome">
-                <h2>System Overview</h2>
-                <p>Manage all clinics and platform settings from here.</p>
+            <div className="page-header">
+                <div>
+                    <h2>System Overview</h2>
+                    <p>Manage all clinics and platform settings from here.</p>
+                </div>
             </div>
 
             <div className="stats-grid">

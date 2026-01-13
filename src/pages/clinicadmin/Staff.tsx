@@ -24,7 +24,7 @@ const Staff = () => {
     // Form state
     const [staffForm, setStaffForm] = useState({
         name: '',
-        role: 'doctor',
+        roles: ['doctor'] as string[],
         email: '',
         phone: '',
         department: '',
@@ -37,9 +37,9 @@ const Staff = () => {
     );
 
     const clinicStaff = allClinicStaff.filter(member =>
-        (activeTab === 'all' || member.role === activeTab) &&
+        (activeTab === 'all' || (member.roles || []).includes(activeTab)) &&
         (member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            member.role.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            (member.roles || []).some((r: string) => r.toLowerCase().includes(searchTerm.toLowerCase())) ||
             member.email.toLowerCase().includes(searchTerm.toLowerCase()))
     );
 
@@ -62,7 +62,7 @@ const Staff = () => {
             setIsModalOpen(false);
             setIsEditMode(false);
             setSelectedStaff(null);
-            setStaffForm({ name: '', role: 'doctor', email: '', phone: '', department: '', specialty: '' });
+            setStaffForm({ name: '', roles: ['doctor'], email: '', phone: '', department: '', specialty: '' });
         }, 2000);
     };
 
@@ -70,7 +70,7 @@ const Staff = () => {
         setSelectedStaff(member);
         setStaffForm({
             name: member.name,
-            role: member.role,
+            roles: member.roles || [member.role],
             email: member.email,
             phone: member.phone || '',
             department: member.department || '',
@@ -104,16 +104,16 @@ const Staff = () => {
     const openCreateModal = () => {
         setIsEditMode(false);
         setSelectedStaff(null);
-        setStaffForm({ name: '', role: 'doctor', email: '', phone: '', department: '', specialty: '' });
+        setStaffForm({ name: '', roles: ['doctor'], email: '', phone: '', department: '', specialty: '' });
         setIsModalOpen(true);
     };
 
     const tabs = [
         { id: 'all', label: 'All Staff', count: allClinicStaff.length },
-        { id: 'doctor', label: 'Doctors', count: allClinicStaff.filter(s => s.role === 'doctor').length },
-        { id: 'reception', label: 'Receptionists', count: allClinicStaff.filter(s => s.role === 'reception').length },
-        { id: 'radiologist', label: 'Radiologists', count: allClinicStaff.filter(s => s.role === 'radiologist').length },
-        { id: 'pharmacist', label: 'Pharmacists', count: allClinicStaff.filter(s => s.role === 'pharmacist').length },
+        { id: 'doctor', label: 'Doctors', count: allClinicStaff.filter(s => (s.roles || []).includes('doctor')).length },
+        { id: 'admission', label: 'Admission', count: allClinicStaff.filter(s => (s.roles || []).includes('admission')).length },
+        { id: 'accounting', label: 'Accounting', count: allClinicStaff.filter(s => (s.roles || []).includes('accounting')).length },
+        { id: 'lab', label: 'Lab', count: allClinicStaff.filter(s => (s.roles || []).includes('lab')).length },
     ];
 
     return (
@@ -181,7 +181,11 @@ const Staff = () => {
                                         </span>
                                     </div>
                                 </td>
-                                <td className="capitalize">{member.role}</td>
+                                <td className="capitalize">
+                                    {(member.roles || [member.role]).map((r: string) => (
+                                        <span key={r} className="role-tag-mini">{r.replace('_', ' ')}</span>
+                                    ))}
+                                </td>
                                 <td>{member.department || member.specialty || '-'}</td>
                                 <td>{member.email}</td>
                                 <td>
@@ -228,7 +232,11 @@ const Staff = () => {
                                 {selectedStaff.name.charAt(0).toUpperCase()}
                             </div>
                             <h2>{selectedStaff.name}</h2>
-                            <p className="capitalize">{selectedStaff.role}</p>
+                            <div className="roles-list-display">
+                                {(selectedStaff.roles || [selectedStaff.role]).map((r: string) => (
+                                    <span key={r} className="role-badge-large">{r.replace('_', ' ')}</span>
+                                ))}
+                            </div>
                             <span className={`status-pill ${selectedStaff.status}`}>
                                 {selectedStaff.status}
                             </span>
@@ -291,13 +299,33 @@ const Staff = () => {
                                 value={staffForm.name} onChange={e => setStaffForm({ ...staffForm, name: e.target.value })} />
                         </div>
                         <div className="form-group">
-                            <label>Role *</label>
-                            <select value={staffForm.role} onChange={e => setStaffForm({ ...staffForm, role: e.target.value })}>
-                                <option value="doctor">Doctor</option>
-                                <option value="reception">Receptionist</option>
-                                <option value="radiologist">Radiologist</option>
-                                <option value="pharmacist">Pharmacist</option>
-                            </select>
+                            <label>Roles (Select one or more) *</label>
+                            <div className="roles-checkbox-grid">
+                                {[
+                                    { id: 'doctor', label: 'Doctor' },
+                                    { id: 'admission', label: 'Admission' },
+                                    { id: 'accounting', label: 'Accounting' },
+                                    { id: 'lab', label: 'Lab' },
+                                    { id: 'radiology', label: 'Radiology' },
+                                    { id: 'pharmacy', label: 'Pharmacy' },
+                                    { id: 'document_controller', label: 'Doc Controller' },
+                                    { id: 'regular_employee', label: 'Staff' }
+                                ].map(role => (
+                                    <label key={role.id} className="role-check-item">
+                                        <input
+                                            type="checkbox"
+                                            checked={staffForm.roles.includes(role.id)}
+                                            onChange={(e) => {
+                                                const newRoles = e.target.checked
+                                                    ? [...staffForm.roles, role.id]
+                                                    : staffForm.roles.filter(r => r !== role.id);
+                                                setStaffForm({ ...staffForm, roles: newRoles });
+                                            }}
+                                        />
+                                        <span>{role.label}</span>
+                                    </label>
+                                ))}
+                            </div>
                         </div>
                         <div className="form-row">
                             <div className="form-group">

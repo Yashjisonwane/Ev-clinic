@@ -53,7 +53,11 @@ import Orders from './pages/doctor/Orders';
 import Revenue from './pages/doctor/Revenue';
 
 // Public Pages
-import BookingPage from './pages/public/BookingPage';
+// Patient Pages
+import PatientDashboard from './pages/patient/Dashboard';
+import BookAppointment from './pages/patient/BookAppointment';
+import AppointmentStatus from './pages/patient/AppointmentStatus';
+import HelpSupport from './pages/patient/HelpSupport';
 
 import './App.css';
 
@@ -86,7 +90,11 @@ function App() {
             {/* Public Routes */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/book/:clinicId" element={<BookingPage />} />
+            <Route path="/book/:clinicId" element={
+              <DashboardLayout>
+                <BookAppointment />
+              </DashboardLayout>
+            } />
             <Route path="/unauthorized" element={<Unauthorized />} />
 
             {/* Protected Auth Routes */}
@@ -121,7 +129,7 @@ function App() {
             <Route
               path="/clinic-admin/*"
               element={
-                <ProtectedRoute allowedRoles={['clinic_admin']}>
+                <ProtectedRoute allowedRoles={['clinic_admin', 'document_controller']}>
                   <DashboardLayout>
                     <Routes>
                       <Route index element={<ClinicAdminDashboard />} />
@@ -140,7 +148,7 @@ function App() {
             <Route
               path="/reception/*"
               element={
-                <ProtectedRoute allowedRoles={['reception']}>
+                <ProtectedRoute allowedRoles={['reception', 'admission', 'regular_employee', 'document_controller']}>
                   <DashboardLayout>
                     <Routes>
                       <Route index element={<ReceptionDashboard />} />
@@ -166,6 +174,76 @@ function App() {
                       <Route path="orders" element={<Orders />} />
                       <Route path="revenue" element={<Revenue />} />
                     </Routes>
+                  </DashboardLayout>
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/patient/*"
+              element={
+                <ProtectedRoute allowedRoles={['patient']}>
+                  <DashboardLayout>
+                    <Routes>
+                      <Route index element={<PatientDashboard />} />
+                      <Route path="book" element={<BookAppointment />} />
+                      <Route path="status" element={<AppointmentStatus />} />
+                      <Route path="help" element={<HelpSupport />} />
+                    </Routes>
+                  </DashboardLayout>
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Department-Specific Generic Routes */}
+            <Route
+              path="/lab/*"
+              element={
+                <ProtectedRoute allowedRoles={['lab']}>
+                  <DashboardLayout>
+                    <div className="p-xl card">
+                      <h1>Laboratory Department</h1>
+                      <p>View and manage clinical lab orders here.</p>
+                      <div className="no-entries mt-lg">Department module initialized. Waiting for lab results...</div>
+                    </div>
+                  </DashboardLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/radiology/*"
+              element={
+                <ProtectedRoute allowedRoles={['radiology']}>
+                  <DashboardLayout>
+                    <div className="p-xl card">
+                      <h1>Radiology Department</h1>
+                      <p>View imaging requests and reports.</p>
+                      <div className="no-entries mt-lg">Imaging queue is currently empty.</div>
+                    </div>
+                  </DashboardLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/pharmacy/*"
+              element={
+                <ProtectedRoute allowedRoles={['pharmacy']}>
+                  <DashboardLayout>
+                    <div className="p-xl card">
+                      <h1>Pharmacy Department</h1>
+                      <p>Dispense medications and manage inventory.</p>
+                      <div className="no-entries mt-lg">No pending prescriptions in the queue.</div>
+                    </div>
+                  </DashboardLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/accounting/*"
+              element={
+                <ProtectedRoute allowedRoles={['accounting']}>
+                  <DashboardLayout>
+                    <Billing />
                   </DashboardLayout>
                 </ProtectedRoute>
               }

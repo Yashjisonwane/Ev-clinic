@@ -17,6 +17,9 @@ const DoctorDashboard = () => {
         b.status !== 'Cancelled'
     );
 
+    // Patients of this clinic
+    const clinicPatients = patients; // Filtered patients logic could be added here if clinicId exists on patients
+
     return (
         <div className="doctor-dashboard">
             <div className="page-header-simple">
@@ -52,7 +55,7 @@ const DoctorDashboard = () => {
                         <FiActivity />
                     </div>
                     <p className="stat-label-small">Total Patients</p>
-                    <h3 className="stat-value-large">{patients.length}</h3>
+                    <h3 className="stat-value-large">{clinicPatients.length}</h3>
                 </div>
             </div>
 

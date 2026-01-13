@@ -8,6 +8,7 @@ const Bookings = () => {
     const { selectedClinic } = useAuth() as any;
 
     const clinicBookings = (bookings as any[]).filter((b: any) => b.clinicId === selectedClinic?.id);
+    const clinicStaff = (staff as any[]).filter((s: any) => s.clinicId === selectedClinic?.id || (s.clinics || []).includes(selectedClinic?.id));
 
     return (
         <div className="reception-dashboard">
@@ -22,7 +23,7 @@ const Bookings = () => {
                 <div className="section-header">
                     <div className="search-box">
                         <FiSearch />
-                        <input type="text" placeholder="Search by patient or doctor..." />
+                        <input type="text" placeholder="Search by patient or provider..." />
                     </div>
                 </div>
 
@@ -31,7 +32,7 @@ const Bookings = () => {
                         <thead>
                             <tr>
                                 <th>Patient</th>
-                                <th>Doctor</th>
+                                <th>Provider</th>
                                 <th>Date/Time</th>
                                 <th>Status</th>
                                 <th>Source</th>
@@ -40,14 +41,14 @@ const Bookings = () => {
                         <tbody>
                             {clinicBookings.length > 0 ? clinicBookings.map((booking: any) => {
                                 const patient = (patients as any[]).find((p: any) => p.id === parseInt(booking.patientId)) || { name: booking.name || 'Unknown' };
-                                const doctor = (staff as any[]).find((s: any) => s.id === parseInt(booking.doctorId)) || { name: 'Unassigned' };
+                                const provider = clinicStaff.find((s: any) => s.id === parseInt(booking.doctorId)) || { name: 'Unassigned' };
                                 return (
                                     <tr key={booking.id}>
                                         <td>
                                             <strong>{patient.name}</strong>
                                             {booking.phone && <div className="info-subtext">{booking.phone}</div>}
                                         </td>
-                                        <td>{doctor.name}</td>
+                                        <td>{provider.name}</td>
                                         <td>
                                             <div className="d-flex align-items-center">
                                                 <FiCalendar size={12} className="mr-xs" /> {booking.date || 'Today'}

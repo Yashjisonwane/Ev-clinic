@@ -5,7 +5,7 @@ export const dummyUsers = [
         email: "superadmin@ev.com",
         password: "admin123",
         name: "Super Admin",
-        role: "super_admin",
+        roles: ["super_admin"],
         clinics: [1, 2, 3]
     },
     {
@@ -13,7 +13,7 @@ export const dummyUsers = [
         email: "admin@husri.com",
         password: "admin123",
         name: "Husri Admin",
-        role: "clinic_admin",
+        roles: ["clinic_admin"],
         clinics: [1, 2]
     },
     {
@@ -21,7 +21,7 @@ export const dummyUsers = [
         email: "admin@skaf.com",
         password: "admin123",
         name: "Skaf Admin",
-        role: "clinic_admin",
+        roles: ["clinic_admin"],
         clinics: [3]
     },
     {
@@ -29,7 +29,7 @@ export const dummyUsers = [
         email: "reception@husri.com",
         password: "reception123",
         name: "Sarah Johnson",
-        role: "reception",
+        roles: ["admission"],
         clinics: [1]
     },
     {
@@ -37,8 +37,24 @@ export const dummyUsers = [
         email: "doctor@husri.com",
         password: "doctor123",
         name: "Dr. Ahmed Khan",
-        role: "doctor",
+        roles: ["doctor"],
         clinics: [1, 3]
+    },
+    {
+        id: 6,
+        email: "patient@ev.com",
+        password: "patient123",
+        name: "John Doe",
+        roles: ["patient"],
+        clinics: [1]
+    },
+    {
+        id: 7,
+        email: "combined@ev.com",
+        password: "admin123",
+        name: "Combined User (Doc + Admin)",
+        roles: ["doctor", "clinic_admin"],
+        clinics: [1, 2]
     }
 ];
 

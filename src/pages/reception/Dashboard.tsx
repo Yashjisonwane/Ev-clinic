@@ -1,19 +1,26 @@
 import { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { useAuth } from '../../context/AuthContext';
 import { FiUsers, FiCalendar, FiActivity, FiClock, FiCheck, FiPlus, FiUserPlus, FiCreditCard } from 'react-icons/fi';
 import Modal from '../../components/Modal';
 import './Dashboard.css';
 
 const ReceptionDashboard = () => {
     const { bookings, patients, staff } = useApp() as any;
+    const { selectedClinic } = useAuth() as any;
     const [isAppointmentModalOpen, setIsAppointmentModalOpen] = useState(false);
     const [isWalkinModalOpen, setIsWalkinModalOpen] = useState(false);
 
+    // Strict Data Isolation - Filter by active clinic
+    const clinicBookings = (bookings as any[]).filter(b => b.clinicId === selectedClinic?.id);
+    const clinicPatients = patients; // In a real app, patients would also have clinicId or association
+    const clinicStaff = staff.filter((s: any) => s.clinicId === selectedClinic?.id || (s.clinics || []).includes(selectedClinic?.id));
+
     const stats = [
-        { label: "Today's Appointments", value: (bookings as any[]).length, icon: <FiCalendar />, color: '#3F46B8' },
-        { label: 'Total Patients', value: (patients as any[]).length, icon: <FiUsers />, color: '#10B981' },
-        { label: 'Doctors On-Duty', value: (staff as any[]).filter((s: any) => s.role === 'doctor').length, icon: <FiActivity />, color: '#F59E0B' },
-        { label: 'Checked-In', value: (bookings as any[]).filter((b: any) => b.status === 'Checked In').length, icon: <FiCheck />, color: '#8B5CF6' },
+        { label: "Today's Appointments", value: clinicBookings.length, icon: <FiCalendar />, color: '#3F46B8' },
+        { label: 'Total Patients', value: clinicPatients.length, icon: <FiUsers />, color: '#10B981' },
+        { label: 'Doctors On-Duty', value: clinicStaff.filter((s: any) => (s.roles || [s.role]).includes('doctor')).length, icon: <FiActivity />, color: '#F59E0B' },
+        { label: 'Checked-In', value: clinicBookings.filter((b: any) => b.status === 'Checked In').length, icon: <FiCheck />, color: '#8B5CF6' },
     ];
 
     return (
@@ -54,10 +61,10 @@ const ReceptionDashboard = () => {
                         <button className="text-link-blue">View All &rarr;</button>
                     </div>
                     <div className="schedule-list mt-md">
-                        {(bookings as any[]).length === 0 ? (
+                        {clinicBookings.length === 0 ? (
                             <p className="empty-msg">No appointments scheduled for today.</p>
                         ) : (
-                            (bookings as any[]).slice(0, 4).map((booking: any) => (
+                            clinicBookings.slice(0, 4).map((booking: any) => (
                                 <div key={booking.id} className="schedule-row">
                                     <div className="schedule-time">
                                         <FiClock /> {booking.time}
@@ -131,10 +138,10 @@ const ReceptionDashboard = () => {
                         </select>
                     </div>
                     <div className="form-group">
-                        <label>Doctor *</label>
+                        <label>Doctor/Admission *</label>
                         <select required>
-                            <option value="">Select Doctor</option>
-                            {staff.filter((s: any) => s.role === 'doctor').map((d: any) => (
+                            <option value="">Select Provider</option>
+                            {clinicStaff.filter((s: any) => (s.roles || [s.role]).includes('doctor') || (s.roles || [s.role]).includes('admission')).map((d: any) => (
                                 <option key={d.id} value={d.id}>{d.name}</option>
                             ))}
                         </select>
